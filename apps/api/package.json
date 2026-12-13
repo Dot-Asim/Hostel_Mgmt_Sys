@@ -1,0 +1,33 @@
+{
+  "name": "@habitat/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test src/**/*.test.ts",
+    "migrate": "node src/migrate.ts",
+    "bootstrap": "node src/bootstrap.ts",
+    "seed": "node src/seed.ts",
+    "expire-offers": "node src/expire.ts"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-pg-simple": "^10.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "pg": "^8.13.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/express-session": "^1.18.1",
+    "@types/pg": "^8.11.11",
+    "@types/connect-pg-simple": "^7.0.3"
+  }
+}
