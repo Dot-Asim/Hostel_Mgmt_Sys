@@ -7,10 +7,13 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test src/**/*.test.ts",
+    "setup-db": "node src/setup-db.ts",
     "migrate": "node src/migrate.ts",
     "bootstrap": "node src/bootstrap.ts",
     "seed": "node src/seed.ts",
-    "expire-offers": "node src/expire.ts"
+    "expire-offers": "node src/expire.ts",
+    "test:db": "node src/db-smoke.ts",
+    "test:api": "node src/api-smoke.ts"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

@@ -6,27 +6,28 @@ Habitat is a single-institution hostel operations platform under active developm
 
 Start with the [implementation workflow](./docs/implementation-workflow.md) and [policy decisions](./docs/policy-decisions.md). The workflow defines the real-world journeys, exception paths, implementation order, and release gates. The policy register separates institutional decisions from temporary MVP assumptions.
 
-## Proposed stack
+## Current stack
 
 - Web: React, TypeScript, Vite
 - API: Node.js, Express, TypeScript, Zod
-- Data: PostgreSQL with Prisma and SQL migrations for database-level constraints
-- Tests: Vitest, API integration tests against PostgreSQL, and Playwright
+- Data: PostgreSQL with direct parameterized SQL and versioned migration tracking
+- Tests: Node's test runner for allocation rules; API integration and browser tests remain to be added
 
-The app now uses this stack (with direct SQL and `pg` rather than Prisma). No production credentials or resident data belong in this repository.
+No production credentials or resident data belong in this repository.
 
 ## Local setup
 
-Requirements: Node.js 22.18+ and PostgreSQL with permission to create tables. PostgreSQL is not bundled. Create an empty database named `habitat`, then:
+Requirements: Node.js 22.18+ and PostgreSQL with permission to create databases and tables. PostgreSQL is not bundled. Then:
 
 1. Run `npm install` in the repository root.
 2. Copy `apps/api/.env.example` to `apps/api/.env` and replace the database URL and session secret.
-3. Run `npm run migrate --workspace apps/api` once on an empty database.
-4. Run `npm run seed --workspace apps/api` to create a synthetic 20-bed hostel.
-5. Set `BOOTSTRAP_ADMIN_EMAIL` and a strong `BOOTSTRAP_ADMIN_PASSWORD` in `apps/api/.env`, run `npm run bootstrap --workspace apps/api`, then remove those two values from the file.
-6. Run `npm run dev` and open `http://localhost:5173`.
+3. Run `npm run setup-db --workspace apps/api` to create the configured database if necessary.
+4. Run `npm run migrate --workspace apps/api` to apply the initial schema; the command skips already-applied migrations.
+5. Run `npm run seed --workspace apps/api` to create a synthetic 20-bed hostel.
+6. Set `BOOTSTRAP_ADMIN_EMAIL` and a strong `BOOTSTRAP_ADMIN_PASSWORD` in `apps/api/.env`, run `npm run bootstrap --workspace apps/api`, then remove those two values from the file.
+7. Run `npm run dev` and open `http://localhost:5173`.
 
-The API listens on port 4000 by default. Test with `npm run typecheck`, `npm test`, and `npm run build`. Run `npm run expire-offers --workspace apps/api` on a schedule; scheduling is not configured yet.
+The API listens on port 4000 by default; PostgreSQL normally uses port 5432 in `DATABASE_URL`. Test with `npm run typecheck`, `npm test`, `npm run test:db --workspace apps/api`, `npm run test:api --workspace apps/api`, and `npm run build`. The database and API smoke tests use the development database and clean up their synthetic users. Run `npm run expire-offers --workspace apps/api` on a schedule; scheduling is not configured yet.
 
 ## Implemented so far
 
@@ -39,7 +40,7 @@ The API listens on port 4000 by default. Test with `npm run typecheck`, `npm tes
 
 ## Not production-ready yet
 
-This is a working MVP foundation, not the complete release described in the plan. PostgreSQL was unavailable in the development environment, so database migrations and end-to-end journeys have not been run here. Before real residents use it, add institution-approved policies, building-scoped permissions, staff/account management UI, secure invitation and password reset, login rate limiting/MFA, private payment/complaint file uploads, payment reversals and refunds, complaint SLA jobs, allocation-policy versioning, transfer handling, database integration and concurrency tests, backup/restore drills, and a staging security/accessibility review. The current `001_initial.sql` migration is intended for a fresh empty database, not repeated execution.
+This is a working MVP foundation, not the complete release described in the plan. Before real residents use it, add institution-approved policies, building-scoped permissions, staff/account management UI, secure invitation and password reset, login rate limiting/MFA, private payment/complaint file uploads, payment reversals and refunds, complaint SLA jobs, allocation-policy versioning, transfer handling, database integration and concurrency tests, backup/restore drills, and a staging security/accessibility review. The current `001_initial.sql` migration is intended for a fresh empty database; subsequent schema changes need new versioned files.
 
 ## Non-negotiable invariants
 
