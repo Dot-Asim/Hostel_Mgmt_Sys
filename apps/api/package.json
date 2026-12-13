@@ -10,6 +10,7 @@
     "setup-db": "node src/setup-db.ts",
     "migrate": "node src/migrate.ts",
     "bootstrap": "node src/bootstrap.ts",
+    "verify-admin": "node src/verify-admin.ts",
     "seed": "node src/seed.ts",
     "expire-offers": "node src/expire.ts",
     "test:db": "node src/db-smoke.ts",

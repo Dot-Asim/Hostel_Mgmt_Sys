@@ -24,7 +24,7 @@ Requirements: Node.js 22.18+ and PostgreSQL with permission to create databases 
 3. Run `npm run setup-db --workspace apps/api` to create the configured database if necessary.
 4. Run `npm run migrate --workspace apps/api` to apply the initial schema; the command skips already-applied migrations.
 5. Run `npm run seed --workspace apps/api` to create a synthetic 20-bed hostel.
-6. Set `BOOTSTRAP_ADMIN_EMAIL` and a strong `BOOTSTRAP_ADMIN_PASSWORD` in `apps/api/.env`, run `npm run bootstrap --workspace apps/api`, then remove those two values from the file.
+6. Set `BOOTSTRAP_ADMIN_EMAIL` and a strong `BOOTSTRAP_ADMIN_PASSWORD` in `apps/api/.env`, run `npm run bootstrap --workspace apps/api` and `npm run verify-admin --workspace apps/api`, then remove those two values from the file. The verification command catches an existing account with a different password; bootstrap does not overwrite it.
 7. Run `npm run dev` and open `http://localhost:5173`.
 
 The API listens on port 4000 by default; PostgreSQL normally uses port 5432 in `DATABASE_URL`. Test with `npm run typecheck`, `npm test`, `npm run test:db --workspace apps/api`, `npm run test:api --workspace apps/api`, and `npm run build`. The database and API smoke tests use the development database and clean up their synthetic users. Run `npm run expire-offers --workspace apps/api` on a schedule; scheduling is not configured yet.
